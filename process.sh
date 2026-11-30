@@ -373,7 +373,7 @@ if [ "$REMOVE_UNSAT_CAUSING_AXIOMS" = true ]; then
 
     echo "Processing: $owl_file"
 
-    # Check if the file should be skipped (entries may be glob patterns, e.g. VFB_EPseq_PR*)
+    # Check if the file should be skipped (entries may be glob patterns, e.g. VFB_EPseq_metadata_*)
     while read -r url_pattern; do
       [ -z "$url_pattern" ] && continue
       if [[ "$owl_file" == $url_pattern ]]; then

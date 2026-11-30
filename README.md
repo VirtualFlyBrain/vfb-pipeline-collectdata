@@ -23,7 +23,7 @@ entrypoint.
      and cluster types and of its assay/sample properties.
 
    URL entries may contain a `*` wildcard, in which case the matching files are discovered by
-   scraping the directory listing (used for `VFB_scRNAseq_metadata_*`, `VFB_EPseq_PR*`).
+   scraping the directory listing (used for `VFB_scRNAseq_metadata_*`, `VFB_EPseq_metadata_*`).
 
 2. **Remove embargoed / blocked data** from the live VFB knowledge base *before* export, by running
    Cypher statements against the Neo4j server (`KBserver`). This deletes non-production datasets and
@@ -45,7 +45,7 @@ entrypoint.
    `UNSAT_AXIOM_TYPES` (`DisjointClasses`, `DisjointUnion`, `DifferentIndividuals`,
    `DisjointObjectProperties`, `DisjointDataProperties`). Files matching an entry in
    [`vfb_skip_axiom_checks.txt`](vfb_skip_axiom_checks.txt) are exempted (entries may be glob
-   patterns, e.g. `VFB_EPseq_PR*`).
+   patterns, e.g. `VFB_EPseq_metadata_*`).
 
 7. **Validate and convert** — convert every OWL file to Turtle, validate `kb.owl` against the SHACL
    shapes in [`shacl/kb.shacl`](shacl/kb.shacl), then gzip everything.
